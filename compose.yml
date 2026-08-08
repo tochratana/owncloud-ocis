@@ -183,6 +183,12 @@ services:
       ONLYOFFICE_DOMAIN: "${ONLYOFFICE_DOMAIN}"
 
 
+
+      # oCIS Web UI Theme
+      WEB_UI_THEME_SERVER: "https://${OCIS_DOMAIN}"
+      WEB_UI_THEME_PATH: "/themes/custom/theme.json"
+
+
     volumes:
 
       # Generated oCIS secrets/configuration.
@@ -196,6 +202,9 @@ services:
 
       # Custom CSP.
       - ./config/ocis/csp.yaml:/etc/ocis/csp.yaml:ro
+
+      # Custom oCIS Web UI theme.
+      - ./custom/theme:/var/lib/ocis/web/assets/themes/custom:ro
 
 
     networks:
