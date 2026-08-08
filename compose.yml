@@ -1,0 +1,359 @@
+services:
+
+  # NGINX Reverse Proxy
+  nginx:
+    image: nginx:${NGINX_DOCKER_TAG}
+    container_name: ocis-nginx
+
+    depends_on:
+      - ocis
+      - onlyoffice
+
+    ports:
+      - "80:80"
+      - "443:443"
+
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+
+    networks:
+      ocis-net:
+        aliases:
+          # Containers can resolve these public domains
+          # back to nginx inside Docker.
+          - ${OCIS_DOMAIN}
+          - ${ONLYOFFICE_DOMAIN}
+
+    restart: unless-stopped
+
+  # ownCloud Infinite Scale
+  ocis:
+    image: owncloud/ocis:${OCIS_DOCKER_TAG}
+    container_name: ocis
+
+    entrypoint:
+      - /bin/sh
+
+    command:
+      - -c
+      - |
+        if [ ! -f /etc/ocis/ocis.yaml ]; then
+          ocis init
+        fi
+        exec ocis server
+
+    environment:
+
+      # Public URL
+      OCIS_URL: "https://${OCIS_DOMAIN}"
+
+
+      # Logging
+      OCIS_LOG_LEVEL: "info"
+      OCIS_LOG_COLOR: "false"
+      OCIS_LOG_PRETTY: "false"
+
+
+      # TLS
+      # Development/self-signed certificates.
+      OCIS_INSECURE: "${INSECURE}"
+
+      # NGINX terminates HTTPS.
+      # oCIS communicates internally using HTTP.
+      PROXY_TLS: "false"
+
+
+      # KEYCLOAK / OPENID CONNECT
+
+      # Disable Basic Auth.
+      # Keycloak handles user authentication.
+      PROXY_ENABLE_BASIC_AUTH: "false"
+
+
+      # Keycloak Realm / OIDC Issuer
+
+      OCIS_OIDC_ISSUER: "https://keycloak.luxe-kh.online/realms/owncloud-iam"
+
+      # is the authority.
+      WEB_OIDC_AUTHORITY: "https://keycloak.luxe-kh.online/realms/owncloud-iam"
+
+
+      # OIDC Discovery
+
+      # ownCloud Web obtains the OIDC configuration through
+      # the oCIS proxy.
+      WEB_OIDC_METADATA_URL: "https://${OCIS_DOMAIN}/.well-known/openid-configuration"
+
+      # Make oCIS rewrite its well-known endpoint using
+      # Keycloak's discovery document.
+      PROXY_OIDC_REWRITE_WELLKNOWN: "true"
+
+      # Keycloak Client
+      WEB_OIDC_CLIENT_ID: "${KEYCLOAK_CLIENT_ID}"
+
+      WEB_OIDC_SCOPE: "openid profile email"
+
+      # Disable built-in oCIS IDP
+
+      # IMPORTANT:
+      #
+      # Disable IDP only.
+      # Do NOT disable IDM.
+      #
+      # Keycloak = authentication
+      # IDM      = oCIS user storage
+      OCIS_EXCLUDE_RUN_SERVICES: "idp"
+
+
+      # Temporary Keycloak TLS workaround
+
+      # TESTING ONLY.
+      #
+      # Your curl output showed:
+      #
+      # unable to get local issuer certificate
+      #
+      # so let oCIS communicate with Keycloak without
+      # verifying its TLS chain while testing.
+      #
+      # Change to false after fixing CA trust.
+      PROXY_OIDC_INSECURE: "true"
+
+      # KEYCLOAK -> oCIS USER MAPPING
+
+      # Keycloak claim:
+      #
+      # preferred_username: "piseth"
+      #
+      # This will identify the user.
+      PROXY_USER_OIDC_CLAIM: "preferred_username"
+
+      # Compare preferred_username with the oCIS username.
+      PROXY_USER_CS3_CLAIM: "username"
+
+
+      # AUTOMATIC USER PROVISIONING
+
+      # If the Keycloak user does not exist in oCIS,
+      # automatically create it.
+      PROXY_AUTOPROVISION_ACCOUNTS: "true"
+
+      # Allow Graph to create/update users in the built-in IDM.
+      #
+      # Required for auto-provisioning.
+      GRAPH_LDAP_SERVER_WRITE_ENABLED: "true"
+
+
+      # Keycloak claims used during provisioning
+
+      # Keycloak:
+      #
+      # preferred_username -> oCIS username
+      # email              -> oCIS email
+      # name               -> oCIS display name
+
+      PROXY_AUTOPROVISION_CLAIM_USERNAME: "preferred_username"
+      PROXY_AUTOPROVISION_CLAIM_EMAIL: "email"
+      PROXY_AUTOPROVISION_CLAIM_DISPLAYNAME: "name"
+
+
+      # oCIS Internal IDM
+      IDM_ADMIN_PASSWORD: "${ADMIN_PASSWORD}"
+
+      IDM_CREATE_DEMO_USERS: "false"
+
+
+      # Gateway
+      # Collaboration needs access to the REVA gateway.
+      GATEWAY_GRPC_ADDR: "0.0.0.0:9142"
+
+
+      # Internal NATS Service Registry
+      MICRO_REGISTRY_ADDRESS: "127.0.0.1:9233"
+
+      NATS_NATS_HOST: "0.0.0.0"
+      NATS_NATS_PORT: "9233"
+
+
+      # CSP
+      PROXY_CSP_CONFIG_FILE_LOCATION: "/etc/ocis/csp.yaml"
+
+      # OnlyOffice
+      ONLYOFFICE_DOMAIN: "${ONLYOFFICE_DOMAIN}"
+
+
+    volumes:
+
+      # Generated oCIS secrets/configuration.
+      - ocis-config:/etc/ocis
+
+      # oCIS users and file data.
+      - ocis-data:/var/lib/ocis
+
+      # OnlyOffice integration configuration.
+      - ./config/ocis/app-registry.yaml:/etc/ocis/app-registry.yaml:ro
+
+      # Custom CSP.
+      - ./config/ocis/csp.yaml:/etc/ocis/csp.yaml:ro
+
+
+    networks:
+      - ocis-net
+
+    restart: unless-stopped
+
+
+  # oCIS Collaboration / WOPI
+  collaboration-oo:
+    image: owncloud/ocis:${OCIS_DOCKER_TAG}
+    container_name: ocis-collaboration-onlyoffice
+
+    command:
+      - collaboration
+      - server
+
+    depends_on:
+
+      ocis:
+        condition: service_started
+
+      onlyoffice:
+        condition: service_healthy
+
+
+    environment:
+
+      # Collaboration listeners
+      COLLABORATION_GRPC_ADDR: "0.0.0.0:9301"
+
+      COLLABORATION_HTTP_ADDR: "0.0.0.0:9300"
+
+
+      # oCIS Service Registry
+      MICRO_REGISTRY: "nats-js-kv"
+
+      MICRO_REGISTRY_ADDRESS: "ocis:9233"
+
+
+      # WOPI
+      # Internal Docker WOPI endpoint.
+      COLLABORATION_WOPI_SRC: "http://collaboration-oo:9300"
+
+      # ONLYOFFICE
+      COLLABORATION_APP_NAME: "OnlyOffice"
+
+      COLLABORATION_APP_PRODUCT: "OnlyOffice"
+
+      # Browser-facing OnlyOffice URL.
+      COLLABORATION_APP_ADDR: "https://${ONLYOFFICE_DOMAIN}"
+
+      COLLABORATION_APP_ICON: "https://${ONLYOFFICE_DOMAIN}/web-apps/apps/documenteditor/main/resources/img/favicon.ico"
+
+      # Development / self-signed certificates
+      COLLABORATION_APP_INSECURE: "${INSECURE}"
+
+      COLLABORATION_CS3API_DATAGATEWAY_INSECURE: "${INSECURE}"
+
+      # oCIS
+      OCIS_URL: "https://${OCIS_DOMAIN}"
+
+      COLLABORATION_LOG_LEVEL: "info"
+
+
+    # Must use the same generated oCIS secrets/configuration
+    # as the main oCIS container.
+    volumes:
+      - ocis-config:/etc/ocis
+
+    networks:
+      - ocis-net
+
+    restart: unless-stopped
+
+  # ONLYOFFICE Document Server Community Edition
+  onlyoffice:
+    image: onlyoffice/documentserver:${ONLYOFFICE_DOCKER_TAG}
+    container_name: onlyoffice
+
+    entrypoint:
+      - /bin/sh
+      - /entrypoint-override.sh
+
+
+    environment:
+      # WOPI
+      WOPI_ENABLED: "true"
+
+      # JWT
+      JWT_ENABLED: "false"
+
+      # Development/self-signed certificates
+      USE_UNAUTHORIZED_STORAGE: "${INSECURE}"
+
+      # Docker private network
+      # collaboration-oo is a private Docker address.
+      # Allow OnlyOffice to connect to it.
+      ALLOW_PRIVATE_IP_ADDRESS: "true"
+
+      REDIS_SERVER_HOST: "localhost"
+      REDIS_SERVER_PORT: "6379"
+
+
+    volumes:
+    
+      # Required by ownCloud's OnlyOffice integration
+      - ./config/onlyoffice/entrypoint-override.sh:/entrypoint-override.sh:ro
+      - ./config/onlyoffice/local.json:/etc/onlyoffice/documentserver/local.dist.json:ro
+
+      - onlyoffice-data:/var/www/onlyoffice/Data
+
+      - onlyoffice-lib:/var/lib/onlyoffice
+
+      - onlyoffice-logs:/var/log/onlyoffice
+
+
+    shm_size: "2gb"
+
+
+    networks:
+      - ocis-net
+
+
+    healthcheck:
+
+      test:
+        - CMD
+        - curl
+        - -f
+        - http://localhost/hosting/discovery
+
+      interval: 15s
+
+      timeout: 10s
+
+      retries: 20
+
+      start_period: 30s
+
+
+    restart: unless-stopped
+
+# Network
+networks:
+
+  ocis-net:
+    name: ocis-net
+
+# Persistent Volumes
+volumes:
+
+  ocis-config:
+
+  ocis-data:
+
+  onlyoffice-data:
+
+  onlyoffice-lib:
+
+  onlyoffice-logs:
