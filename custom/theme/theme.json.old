@@ -1,0 +1,80 @@
+{
+  "common": {
+    "name": "Nexi Drive",
+    "slogan": "Secure cloud storage for your organization",
+    "logo": "themes/custom/assets/logo.svg",
+    "urls": {
+      "accessDeniedHelp": "",
+      "imprint": "",
+      "privacy": "",
+      "accessibilityStatement": "",
+      "universalAccessEasyLanguage": "",
+      "universalAccessSignLanguage": ""
+    }
+  },
+
+  "clients": {
+    "android": {},
+    "desktop": {},
+    "ios": {},
+
+    "web": {
+      "defaults": {
+        "appBanner": {},
+
+        "logo": {
+          "topbar": "themes/custom/assets/logo.svg",
+          "favicon": "themes/custom/assets/favicon.png",
+          "login": "themes/custom/assets/logo.svg"
+        },
+
+        "icons": {
+          "universalAccess": "",
+          "universalAccessEasyLanguage": "",
+          "universalAccessSignLanguage": ""
+        }
+      },
+
+      "themes": [
+        {
+          "isDark": false,
+          "name": "Nexi Light",
+          "designTokens": {
+            "colorPalette": {
+              "background-default": "#ffffff",
+              "background-highlight": "#f1f5f9",
+              "background-muted": "#f8fafc",
+              "background-secondary": "#ffffff",
+              "background-hover": "#f1f5f9",
+
+              "border": "#e2e8f0",
+
+              "input-bg": "#ffffff",
+              "input-border": "#94a3b8",
+              "input-text-default": "#0f172a",
+              "input-text-muted": "#64748b",
+
+              "swatch-brand-default": "#0f172a",
+              "swatch-brand-hover": "#1e293b",
+              "swatch-brand-contrast": "#ffffff",
+
+              "swatch-primary-default": "#2563eb",
+              "swatch-primary-hover": "#1d4ed8",
+              "swatch-primary-muted": "#3b82f6",
+              "swatch-primary-muted-hover": "#2563eb",
+              "swatch-primary-gradient": "#3b82f6",
+              "swatch-primary-gradient-hover": "#2563eb",
+              "swatch-primary-contrast": "#ffffff",
+
+              "text-default": "#0f172a",
+              "text-inverse": "#ffffff",
+              "text-muted": "#64748b",
+
+              "icon-folder": "#3b82f6"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -185,6 +185,7 @@ services:
 
 
       # oCIS Web UI Theme
+      WEB_ASSET_THEMES_PATH: "/var/lib/ocis/web/assets/themes"
       WEB_UI_THEME_SERVER: "https://${OCIS_DOMAIN}"
       WEB_UI_THEME_PATH: "/themes/custom/theme.json"
 
@@ -205,6 +206,7 @@ services:
 
       # Custom oCIS Web UI theme.
       - ./custom/theme:/var/lib/ocis/web/assets/themes/custom:ro
+      - ./custom/theme:/var/lib/ocis/web/assets/themes/owncloud:ro
 
 
     networks:

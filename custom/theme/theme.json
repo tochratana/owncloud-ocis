@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "Nexi Drive",
-    "slogan": "Secure cloud storage for your organization",
+    "slogan": "Secure cloud storage",
     "logo": "themes/custom/assets/logo.svg",
     "urls": {
       "accessDeniedHelp": "",
@@ -10,68 +10,236 @@
       "accessibilityStatement": "",
       "universalAccessEasyLanguage": "",
       "universalAccessSignLanguage": ""
+    },
+    "shareRoles": {
+      "0911d62b-1e3f-4778-8b1b-903b7e4e8476": {
+        "iconName": "pencil",
+        "label": "EditorListGrantsWithVersions"
+      },
+      "1c996275-f1c9-4e71-abdf-a42f6495e960": {
+        "iconName": "upload",
+        "label": "EditorLite"
+      },
+      "2d00ce52-1fc2-4dbc-8b95-a73b73395f5a": {
+        "iconName": "pencil",
+        "label": "FileEditor"
+      },
+      "312c0871-5ef7-4b3a-85b6-0e4074c64049": {
+        "iconName": "user-star",
+        "label": "Manager"
+      },
+      "3284f2d5-0070-4ad8-ac40-c247f7c1fb27": {
+        "iconName": "pencil",
+        "label": "SpaceEditorWithoutVersions"
+      },
+      "58c63c02-1d89-4572-916a-870abc5a1b7d": {
+        "iconName": "pencil",
+        "label": "SpaceEditor"
+      },
+      "63e64e19-8d43-42ec-a738-2b6af2610efa": {
+        "iconName": "stop-circle",
+        "label": "Denied"
+      },
+      "8f4701d9-c68f-4109-a482-88e22ee32805": {
+        "iconName": "pencil",
+        "label": "SpaceEditorWithoutTrashbin"
+      },
+      "a8d5fe5e-96e3-418d-825b-534dbdf22b99": {
+        "iconName": "eye",
+        "label": "SpaceViewer"
+      },
+      "aa97fe03-7980-45ac-9e50-b325749fd7e6": {
+        "iconName": "shield",
+        "label": "SecureViewer"
+      },
+      "b173329d-cf2e-42f0-a595-ee410645d840": {
+        "iconName": "pencil",
+        "label": "FileEditorListGrantsWithVersions"
+      },
+      "b1e2218d-eef8-4d4c-b82d-0f1a1b48f3b5": {
+        "iconName": "eye",
+        "label": "Viewer"
+      },
+      "c1235aea-d106-42db-8458-7d5610fb0a67": {
+        "iconName": "pencil",
+        "label": "FileEditorListGrants"
+      },
+      "d5041006-ebb3-4b4a-b6a4-7c180ecfb17d": {
+        "iconName": "eye",
+        "label": "ViewerListGrants"
+      },
+      "e8ea8b21-abd4-45d2-b893-8d1546378e9e": {
+        "iconName": "pencil",
+        "label": "EditorListGrants"
+      },
+      "fb6c3e19-e378-47e5-b277-9732f9de6e21": {
+        "iconName": "pencil",
+        "label": "Editor"
+      }
     }
   },
-
   "clients": {
     "android": {},
     "desktop": {},
     "ios": {},
-
     "web": {
       "defaults": {
         "appBanner": {},
-
-        "logo": {
-          "topbar": "themes/custom/assets/logo.svg",
-          "favicon": "themes/custom/assets/favicon.png",
-          "login": "themes/custom/assets/logo.svg"
+        "designTokens": {},
+        "loginPage": {
+          "backgroundImg": "themes/custom/assets/logo.svg"
         },
-
+        "logo": {
+          "favicon": "themes/custom/assets/favicon.png",
+          "login": "themes/custom/assets/logo.svg",
+          "topbar": "themes/custom/assets/logo.svg",
+          "topbarSm": "themes/custom/assets/logo.svg"
+        },
         "icons": {
           "universalAccess": "",
           "universalAccessEasyLanguage": "",
           "universalAccessSignLanguage": ""
         }
       },
-
       "themes": [
         {
           "isDark": false,
-          "name": "Nexi Light",
+          "name": "Light Theme",
           "designTokens": {
             "colorPalette": {
+              "background-accentuate": "rgba(255, 255, 5, 0.1)",
               "background-default": "#ffffff",
-              "background-highlight": "#f1f5f9",
-              "background-muted": "#f8fafc",
+              "background-highlight": "#edf3fa",
+              "background-hover": "rgb(236, 236, 236)",
+              "background-muted": "#f8f8f8",
               "background-secondary": "#ffffff",
-              "background-hover": "#f1f5f9",
-
-              "border": "#e2e8f0",
-
+              "border": "#ecebee",
+              "color-components-apptopbar-background": "transparent",
+              "color-components-apptopbar-border": "#ceddee",
+              "icon-archive": "#fbbe54",
+              "icon-audio": "#700460",
+              "icon-document": "#3b44a6",
+              "icon-folder": "#7c3aed",
+              "icon-image": "#ee6b3b",
+              "icon-medical": "#0984db",
+              "icon-pdf": "#ec0d47",
+              "icon-presentation": "#ee6b3b",
+              "icon-spreadsheet": "#15c286",
+              "icon-video": "#045459",
+              "icon-visio": "#304896",
               "input-bg": "#ffffff",
-              "input-border": "#94a3b8",
-              "input-text-default": "#0f172a",
-              "input-text-muted": "#64748b",
-
-              "swatch-brand-default": "#0f172a",
-              "swatch-brand-hover": "#1e293b",
+              "input-border": "#788DAB",
+              "input-text-default": "#041e42",
+              "input-text-muted": "#4c5f79",
               "swatch-brand-contrast": "#ffffff",
-
-              "swatch-primary-default": "#2563eb",
-              "swatch-primary-hover": "#1d4ed8",
-              "swatch-primary-muted": "#3b82f6",
-              "swatch-primary-muted-hover": "#2563eb",
-              "swatch-primary-gradient": "#3b82f6",
-              "swatch-primary-gradient-hover": "#2563eb",
+              "swatch-brand-default": "#041e42",
+              "swatch-brand-hover": "#223959",
+              "swatch-danger-contrast": "#ffffff",
+              "swatch-danger-default": "rgb(197, 48, 48)",
+              "swatch-danger-hover": "#b12b2b",
+              "swatch-danger-muted": "rgb(204, 117, 117)",
+              "swatch-inverse-default": "#ffffff",
+              "swatch-inverse-hover": "#ffffff",
+              "swatch-inverse-muted": "#bfbfbf",
+              "swatch-passive-contrast": "#ffffff",
+              "swatch-passive-default": "#4c5f79",
+              "swatch-passive-hover": "#43536b",
+              "swatch-passive-hover-outline": "#f7fafd",
+              "swatch-passive-muted": "#283e5d",
               "swatch-primary-contrast": "#ffffff",
-
-              "text-default": "#0f172a",
+              "swatch-primary-default": "#7c3aed",
+              "swatch-primary-gradient": "#8b5cf6",
+              "swatch-primary-gradient-hover": "#7c3aed",
+              "swatch-primary-hover": "#6d28d9",
+              "swatch-primary-muted": "#5b21b6",
+              "swatch-primary-muted-hover": "#4c1d95",
+              "swatch-success-contrast": "#ffffff",
+              "swatch-success-default": "rgb(3, 84, 63)",
+              "swatch-success-hover": "#023b2c",
+              "swatch-success-muted": "rgb(83, 150, 10)",
+              "swatch-warning-contrast": "#ffffff",
+              "swatch-warning-default": "rgb(183, 76, 27)",
+              "swatch-warning-hover": "#a04318",
+              "swatch-warning-muted": "rgba(183, 76, 27, .5)",
+              "text-default": "#041e42",
               "text-inverse": "#ffffff",
-              "text-muted": "#64748b",
-
-              "icon-folder": "#3b82f6"
+              "text-muted": "#4c5f79"
             }
+          },
+          "logo": {
+            "favicon": "themes/custom/assets/favicon.png",
+            "login": "themes/custom/assets/logo.svg",
+            "topbar": "themes/custom/assets/logo.svg",
+            "topbarSm": "themes/custom/assets/logo.svg"
+          }
+        },
+        {
+          "isDark": true,
+          "name": "Dark Theme",
+          "designTokens": {
+            "colorPalette": {
+              "background-accentuate": "#696969",
+              "background-default": "#1e1e2e",
+              "background-highlight": "#2a2b3d",
+              "background-hover": "#2e3044",
+              "background-muted": "#252636",
+              "background-secondary": "#181825",
+              "border": "#313244",
+              "color-components-apptopbar-background": "transparent",
+              "color-components-apptopbar-border": "#313244",
+              "icon-archive": "rgb(255, 207, 1)",
+              "icon-audio": "rgb(208, 67, 236)",
+              "icon-document": "rgb(44, 101, 255)",
+              "icon-folder": "#a855f7",
+              "icon-image": "rgb(255, 111, 0)",
+              "icon-medical": "rgb(9,132,219)",
+              "icon-pdf": "rgb(225, 5, 14)",
+              "icon-presentation": "rgb(255, 64, 6)",
+              "icon-spreadsheet": "rgb(0, 182, 87)",
+              "icon-video": "rgb(0, 187, 219)",
+              "icon-visio": "rgb(48, 72, 150)",
+              "input-bg": "#313244",
+              "input-border": "#45475a",
+              "input-text-default": "#cdd6f4",
+              "input-text-muted": "#a6adc8",
+              "swatch-brand-contrast": "#cdd6f4",
+              "swatch-brand-default": "#11111b",
+              "swatch-brand-hover": "#181825",
+              "swatch-danger-contrast": "#000000",
+              "swatch-danger-default": "rgb(255, 137, 126)",
+              "swatch-danger-hover": "#ff7566",
+              "swatch-danger-muted": "rgba(255, 72, 53, .5)",
+              "swatch-passive-contrast": "#000000",
+              "swatch-passive-default": "#c2c2c2",
+              "swatch-passive-hover-outline": "#3B3B3B",
+              "swatch-passive-muted": "#bdbfc3",
+              "swatch-primary-contrast": "#ffffff",
+              "swatch-primary-default": "#a855f7",
+              "swatch-primary-gradient": "#c084fc",
+              "swatch-primary-gradient-hover": "#a855f7",
+              "swatch-primary-hover": "#c084fc",
+              "swatch-primary-muted": "#7c3aed",
+              "swatch-primary-muted-hover": "#6d28d9",
+              "swatch-success-background": "rgba(0, 188, 140, 0)",
+              "swatch-success-contrast": "#000000",
+              "swatch-success-default": "rgb(0, 200, 152)",
+              "swatch-success-hover": "#00f0b4",
+              "swatch-success-muted": "rgba(0, 188, 140, .5)",
+              "swatch-warning-background": "rgba(0,0,0,0)",
+              "swatch-warning-contrast": "#000000",
+              "swatch-warning-default": "rgb(232, 191, 73)",
+              "swatch-warning-hover": "#eed077",
+              "swatch-warning-muted": "rgba(232, 178, 19, .5)",
+              "text-default": "#cdd6f4",
+              "text-inverse": "#11111b",
+              "text-muted": "#a6adc8"
+            }
+          },
+          "logo": {
+            "favicon": "themes/custom/assets/favicon.png",
+            "login": "themes/custom/assets/logo.svg",
+            "topbar": "themes/custom/assets/logo.svg",
+            "topbarSm": "themes/custom/assets/logo.svg"
           }
         }
       ]
