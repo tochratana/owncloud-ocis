@@ -2,7 +2,7 @@
   "common": {
     "name": "Nexi Drive",
     "slogan": "Secure cloud storage",
-    "logo": "themes/custom/assets/logo.svg",
+    "logo": "themes/custom/assets/Unity-Logo.png",
     "urls": {
       "accessDeniedHelp": "",
       "imprint": "",
@@ -87,13 +87,13 @@
         "appBanner": {},
         "designTokens": {},
         "loginPage": {
-          "backgroundImg": "themes/custom/assets/logo.svg"
+          "backgroundImg": ""
         },
         "logo": {
-          "favicon": "themes/custom/assets/favicon.png",
-          "login": "themes/custom/assets/logo.svg",
-          "topbar": "themes/custom/assets/logo.svg",
-          "topbarSm": "themes/custom/assets/logo.svg"
+          "favicon": "themes/custom/assets/Unity-Logo.png",
+          "login": "themes/custom/assets/Unity-Logo.png",
+          "topbar": "themes/custom/assets/Unity-Logo.png",
+          "topbarSm": "themes/custom/assets/Unity-Logo.png"
         },
         "icons": {
           "universalAccess": "",
@@ -167,10 +167,10 @@
             }
           },
           "logo": {
-            "favicon": "themes/custom/assets/favicon.png",
-            "login": "themes/custom/assets/logo.svg",
-            "topbar": "themes/custom/assets/logo.svg",
-            "topbarSm": "themes/custom/assets/logo.svg"
+            "favicon": "themes/custom/assets/Unity-Logo.png",
+            "login": "themes/custom/assets/Unity-Logo.png",
+            "topbar": "themes/custom/assets/Unity-Logo.png",
+            "topbarSm": "themes/custom/assets/Unity-Logo.png"
           }
         },
         {
@@ -236,10 +236,10 @@
             }
           },
           "logo": {
-            "favicon": "themes/custom/assets/favicon.png",
-            "login": "themes/custom/assets/logo.svg",
-            "topbar": "themes/custom/assets/logo.svg",
-            "topbarSm": "themes/custom/assets/logo.svg"
+            "favicon": "themes/custom/assets/Unity-Logo.png",
+            "login": "themes/custom/assets/Unity-Logo.png",
+            "topbar": "themes/custom/assets/Unity-Logo.png",
+            "topbarSm": "themes/custom/assets/Unity-Logo.png"
           }
         }
       ]
