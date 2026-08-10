@@ -195,8 +195,11 @@ services:
       # Generated oCIS secrets/configuration.
       - ocis-config:/etc/ocis
 
-      # oCIS users and file data.
-      - ocis-data:/var/lib/ocis
+      # oCIS users and file data. the old one is not encryption yet.
+      # - ocis-data:/var/lib/ocis
+
+      # this one is use and mount to place that encryption already.
+      - /mnt/ocis-encrypted:/var/lib/ocis
 
       # OnlyOffice integration configuration.
       - ./config/ocis/app-registry.yaml:/etc/ocis/app-registry.yaml:ro
